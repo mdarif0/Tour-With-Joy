@@ -1,0 +1,92 @@
+﻿@model IEnumerable<TourWithJoy.Models.Booking>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+
+    <!-- PAGE TITLE -->
+    <div class="mb-4">
+        <h3 class="fw-bold">
+            <i class="fa fa-calendar-check"></i> Manage Bookings
+        </h3>
+        <p class="text-muted">View and manage all customer bookings</p>
+    </div>
+
+    <!-- CARD -->
+    <div class="card shadow border-0">
+        <div class="card-body">
+
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>User</th>
+                        <th>Tour</th>
+                        <th>Status</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <i class="fa fa-user text-secondary"></i>
+                                @item.User.FullName
+                            </td>
+
+                            <td>
+                                <i class="fa fa-map-marker-alt text-primary"></i>
+                                @item.Tour.TourName
+                            </td>
+
+                            <!-- STATUS BADGE -->
+                            <td>
+                                @if (item.Status == "Confirmed")
+                                {
+                                    <span class="badge bg-success px-3 py-2">
+                                        <i class="fa fa-check-circle"></i> Confirmed
+                                    </span>
+                                }
+                                else if (item.Status == "Cancelled")
+                                {
+                                    <span class="badge bg-danger px-3 py-2">
+                                        <i class="fa fa-times-circle"></i> Cancelled
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark px-3 py-2">
+                                        <i class="fa fa-clock"></i> Pending
+                                    </span>
+                                }
+                            </td>
+
+                            <!-- ACTION -->
+                            <td class="text-center">
+                                @if (item.Status == "Pending")
+                                {
+                                    <a href="/AdminBookings/Confirm/@item.BookingId"
+                                       class="btn btn-sm btn-success me-1">
+                                        <i class="fa fa-check"></i>
+                                    </a>
+
+                                    <a href="/AdminBookings/Cancel/@item.BookingId"
+                                       class="btn btn-sm btn-danger">
+                                        <i class="fa fa-times"></i>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted fst-italic">No Action</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>

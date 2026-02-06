@@ -1,0 +1,147 @@
+﻿@model IEnumerable<TourWithJoy.Models.Tour>
+
+@{
+    ViewBag.Title = "Tour";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<!-- FULL PAGE BACKGROUND WRAPPER -->
+<section class="tours-page-bg">
+    <div class="container tours-page-content">
+
+        <!-- PAGE HEADER -->
+        <section class="text-center py-5">
+            <h1 class="fw-bold">Our Tour Packages 🌍</h1>
+            <p class="lead">
+                Choose from a wide range of exciting travel experiences
+            </p>
+        </section>
+
+        <hr />
+
+        <!--search filter -->
+
+        <form method="get" class="card shadow-sm mb-5">
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <div class="col-md-3">
+                        <input type="text"
+                               name="search"
+                               class="form-control"
+                               placeholder="Search tour name"
+                               value="@Request.QueryString["search"]" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <select name="duration" class="form-select">
+                            <option value="">All Durations</option>
+                            <option value="3">3 Days</option>
+                            <option value="5">5 Days</option>
+                            <option value="7">7 Days</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2">
+                        <input type="number"
+                               name="minPrice"
+                               class="form-control"
+                               placeholder="Min Price" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <input type="number"
+                               name="maxPrice"
+                               class="form-control"
+                               placeholder="Max Price" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">
+                            Filter
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </form>
+
+
+
+        <!-- TOURS LIST -->
+        <section class="mb-5">
+            <div class="row">
+
+                @foreach (var tour in Model)
+                {
+                    <div class="col-md-4 mb-4">
+                        <div class="card tour-card h-100 shadow-sm">
+
+                            <!-- IMAGE -->
+                            <div class="position-relative">
+                                <img src="@Url.Content(string.IsNullOrEmpty(tour.ImagePath)
+                                    ? "~/Content/images/default-tour.jpg"
+                                    : "~/" + tour.ImagePath)"
+                                     alt="Tour Image"
+                                     class="img-fluid rounded"
+                                     style="height:200px; width:100%; object-fit:cover;"
+                                     onerror="this.onerror=null;this.src='@Url.Content("~/Content/images/default-tour.jpg")';" />
+
+
+
+                                <!-- PRICE BADGE -->
+                                <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2 px-3 py-2 fs-6">
+                                    ₹ @tour.Price
+                                </span>
+                            </div>
+
+                            <!-- CONTENT -->
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-bold">@tour.TourName</h5>
+
+                                <p class="text-muted mb-1">
+                                    ⏱ @tour.DurationDays Days
+                                </p>
+
+                                <p class="small flex-grow-1">
+                                    @(string.IsNullOrEmpty(tour.Description)
+                                        ? "No description available."
+                                        : tour.Description)
+                                </p>
+
+                                <a href="@Url.Action("Create", "Booking", new { tourId = tour.TourId })"
+                                   class="btn btn-success w-100 mt-2">
+                                    Book Now
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+
+                @if (!Model.Any())
+                {
+                    <div class="col-12 text-center">
+                        <p class="text-muted">No tours available right now.</p>
+                    </div>
+                }
+
+            </div>
+        </section>
+
+    </div>
+</section>

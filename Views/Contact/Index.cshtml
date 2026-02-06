@@ -1,0 +1,96 @@
+﻿@{
+    ViewBag.Title = "Contact Us";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!-- this is contact controller view -->
+
+<section class="contact-page-bg">
+    <div class="container contact-page-content">
+
+        <!-- PAGE HEADER -->
+        <section class="text-center py-5">
+            <h1 class="fw-bold">Contact Us</h1>
+            <p class="lead">
+                We’d love to hear from you ✨
+            </p>
+        </section>
+
+        <hr />
+
+        <!-- CONTACT SECTION -->
+        <section class="py-4">
+            <div class="row">
+
+                <!-- CONTACT FORM -->
+                <div class="col-md-7 mb-4">
+                    <div class="card shadow-sm contact-card h-100">
+                        <div class="card-body">
+                            <h4 class="mb-3">Send Us a Message</h4>
+
+                            <form>
+                                <div class="mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text"
+                                           class="form-control"
+                                           placeholder="Enter your name">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email"
+                                           class="form-control"
+                                           placeholder="Enter your email">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Message</label>
+                                    <textarea class="form-control"
+                                              rows="4"
+                                              placeholder="Write your message"></textarea>
+                                </div>
+
+                                <button type="button"
+                                        class="btn btn-primary px-4">
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTACT DETAILS -->
+                <div class="col-md-5 mb-4">
+                    <div class="card shadow-sm contact-card h-100">
+                        <div class="card-body">
+                            <h4 class="mb-3">Get in Touch</h4>
+
+                            <p>
+                                <strong>📍 Address:</strong><br />
+                                Noida, Uttar Pradesh, India
+                            </p>
+
+                            <p>
+                                <strong>📧 Email:</strong><br />
+                                support@tourwithjoy.com
+                            </p>
+
+                            <p>
+                                <strong>📞 Phone:</strong><br />
+                                +91 98765 43210
+                            </p>
+
+                            <hr />
+
+                            <p>
+                                Our team is available 24/7 to help you with tour bookings,
+                                queries, and customer support.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+</section>

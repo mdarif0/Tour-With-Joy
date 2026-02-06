@@ -1,0 +1,81 @@
+﻿@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="login-page-bg d-flex align-items-center">
+    <div class="container login-content">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+
+                <div class="card login-card shadow-lg">
+                    <div class="card-body p-4">
+
+                        <h2 class="text-center fw-bold mb-2">
+                            Welcome Back 👋
+                        </h2>
+
+                        <p class="text-center text-muted mb-4">
+                            Login to continue your journey with Tour With Joy
+                        </p>
+
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger text-center">
+                                @ViewBag.Error
+                            </div>
+                        }
+
+                    <form method="post" action="@Url.Action("Index","Account")">
+
+                        <div class="mb-3">
+                            <label>Email Address</label>
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Password</label>
+                            <input type="password"
+                                   name="password"
+                                   class="form-control"
+                                   required />
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input type="checkbox"
+                                   class="form-check-input"
+                                   name="RememberMe"
+                                   id="RememberMe" />
+
+                            <label class="form-check-label" for="RememberMe">
+                                Remember Me
+                            </label>
+                        </div>
+
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            Login
+                        </button>
+
+                    </form>
+
+                        <hr />
+
+                        <p class="text-center">
+                            Don’t have an account?
+                            <a href="@Url.Action("Register","Account")">
+                                Register here
+                            </a>
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

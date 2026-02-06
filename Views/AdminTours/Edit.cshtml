@@ -1,0 +1,73 @@
+﻿@model TourWithJoy.Models.Tour
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="mb-4">
+        <h3 class="fw-bold">
+            <i class="fa fa-edit"></i> Edit Tour
+        </h3>
+        <p class="text-muted">Update tour details</p>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body">
+
+            @using (Html.BeginForm("Edit", "AdminTours", FormMethod.Post, new { enctype = "multipart/form-data" }))
+
+            {
+                @Html.HiddenFor(m => m.TourId)
+
+                <div class="mb-3">
+                    <label class="form-label">Tour Name</label>
+                    @Html.TextBoxFor(m => m.TourName, new { @class = "form-control" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    @Html.TextAreaFor(m => m.Description,
+                        new { @class = "form-control", rows = 3 })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Tour Image</label>
+                    <input type="file" name="TourImage" class="form-control" />
+                </div>
+
+                if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <div class="mb-3">
+                        <img src="@Url.Content(Model.ImagePath)"
+                             class="img-thumbnail"
+                             style="max-height:150px;" />
+                    </div>
+                }
+
+
+                <div class="mb-3">
+                    <label class="form-label">Duration (Days)</label>
+                    @Html.TextBoxFor(m => m.DurationDays, new { @class = "form-control", type = "number" })
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Price</label>
+                    @Html.TextBoxFor(m => m.Price, new { @class = "form-control", type = "number", step = "0.01" })
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-warning">
+                        <i class="fa fa-save"></i> Update Tour
+                    </button>
+
+                    <a href="/AdminTours" class="btn btn-secondary ms-2">
+                        Cancel
+                    </a>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

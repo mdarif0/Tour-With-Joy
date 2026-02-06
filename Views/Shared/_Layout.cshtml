@@ -1,0 +1,548 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Tour With Joy</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/home.css" rel="stylesheet" />
+
+
+    <style>
+        /*this section is added*/
+        /* ===== HERO ===== */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ===== SLIDER ===== */
+        .hero-slider {
+            position: absolute;
+            inset: 0;
+        }
+
+            .hero-slider img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                opacity: 0;
+                transform: translateX(100%);
+                transition: all 1s ease-in-out;
+            }
+
+                /* active slide */
+                .hero-slider img.active {
+                    opacity: 1;
+                    transform: translateX(0);
+                    z-index: 1;
+                }
+
+                /* slide leaving */
+                .hero-slider img.prev {
+                    transform: translateX(-100%);
+                    opacity: 0;
+                }
+
+        /* overlay */
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 2;
+        }
+
+        /* text */
+        .hero-content {
+            position: absolute;
+            z-index: 3;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+        }
+
+            .hero-content span {
+                color: #ffc107;
+            }
+
+        .hero-btn {
+            background: #ffc107;
+            border-radius: 30px;
+            padding: 12px 35px;
+            font-weight: 600;
+        }
+
+
+        /*this end here*/
+        /* this section is for ready to start*/
+        /* CTA Parallax Background */
+        .cta-bg {
+            background: url('/Content/tajmahal.jpg') center no-repeat fixed;
+            position: relative;
+            padding: 100px 0;
+        }
+
+            /* Dark overlay */
+            .cta-bg::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.55);
+            }
+
+            /* Content above overlay */
+            .cta-bg .container {
+                position: relative;
+                z-index: 2;
+            }
+
+            /* CTA Button Hover Animation */
+            .cta-bg .btn {
+                transition: all 0.3s ease;
+            }
+
+                .cta-bg .btn:hover {
+                    transform: translateY(-4px) scale(1.05);
+                    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+                }
+
+        /* this end here */
+
+        /* this section for popular tour */
+
+        /* Popular Tours background */
+        .popular-tours-bg {
+            background: url('/Content/newyork.jpg') center no-repeat;
+            position: relative;
+        }
+
+            .popular-tours-bg::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.55);
+            }
+
+            .popular-tours-bg .container {
+                position: relative;
+                z-index: 2;
+            }
+
+
+        /* popular tour end here */
+        /* this is he updated verion of 2nd section */
+
+        /* Why Choose Us background image */
+        .why-choose-bg {
+            background: url('/Content/taj2.jpg') center no-repeat;
+            position: relative;
+            padding: 80px 0;
+        }
+
+            .why-choose-bg::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.55);
+                color: #000;
+                z-index: 1;
+            }
+
+        .why-choose-content {
+            position: relative;
+            z-index: 2;
+        }
+
+
+
+        /* this end here */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: #0d6efd !important;
+        }
+
+        footer {
+            background: #808080;
+            padding: 15px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        /* Hero Video Section */
+        .hero-video {
+            position: relative;
+            height: 85vh;
+            overflow: hidden;
+        }
+
+            .hero-video video {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                min-width: 100%;
+                min-height: 100%;
+                width: auto;
+                height: auto;
+                transform: translate(-50%, -50%);
+                object-fit: cover;
+                z-index: 1;
+            }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.45); /* dark overlay */
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            color: #fff;
+        }
+        /* this section for tour page view  */
+
+        /* Tours page full background */
+        .tours-page-bg {
+            background: url('/Content/mount.jpg') center no-repeat;
+            position: relative;
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+
+            .tours-page-bg::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(255, 255, 255, 0.75);
+            }
+
+        .tours-page-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Tour Card Enhancements */
+        .tour-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+
+            .tour-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            }
+
+        .tour-img {
+            position: relative;
+            overflow: hidden;
+        }
+
+            .tour-img img {
+                width: 100%;
+                height: 220px;
+                object-fit: cover;
+                transition: transform 0.4s ease;
+            }
+
+        .tour-card:hover .tour-img img {
+            transform: scale(1.1);
+        }
+
+        .tour-price {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ffc107;
+            color: #000;
+            padding: 6px 12px;
+            font-weight: 600;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+
+        /* end here tour page view */
+        /* about view css added here */
+        /* About Page Full Background */
+        .about-page-bg {
+            background: url('/Content/mount.jpg') center no-repeat;
+            position: relative;
+            min-height: 100vh;
+            padding: 60px 0;
+        }
+
+            .about-page-bg::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(255, 255, 255, 0.70);
+            }
+
+        .about-page-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* About page card hover effect */
+        .about-card {
+            transition: all 0.3s ease;
+        }
+
+            .about-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            }
+
+        /*that's end here*/
+        /* this is contact view css */
+        /* Contact Page Full Background */
+        .contact-page-bg {
+            background: url('/Content/contact.jpg') center no-repeat;
+            position: relative;
+            min-height: 100vh;
+            padding: 60px 0;
+        }
+
+            .contact-page-bg::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(255, 255, 255, 0.00);
+            }
+
+        .contact-page-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Contact cards animation */
+        .contact-card {
+            transition: all 0.35s ease;
+        }
+
+            .contact-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 15px 30px rgba(0,0,0,0.18);
+            }
+
+            /* Input focus effect */
+            .contact-card input:focus,
+            .contact-card textarea:focus {
+                border-color: #0d6efd;
+                box-shadow: 0 0 0 0.15rem rgba(13,110,253,.25);
+            }
+
+            /* Button animation */
+            .contact-card .btn {
+                transition: all 0.3s ease;
+            }
+
+                .contact-card .btn:hover {
+                    transform: scale(1.05);
+                }
+
+        /* this end here contact view css*/
+        /* this is for login page*/
+        /* Login Page Background */
+        .login-page-bg {
+            background: url('/Content/login.jpg') center no-repeat;
+            min-height: 100vh;
+            position: relative;
+        }
+
+            .login-page-bg::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.55);
+            }
+
+        /* Center content */
+        .login-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Glassmorphism Card */
+        .login-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 14px;
+            transition: all 0.35s ease;
+        }
+
+            .login-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            }
+
+            /* Input focus animation */
+            .login-card .form-control:focus {
+                border-color: #0d6efd;
+                box-shadow: 0 0 0 0.15rem rgba(13,110,253,.25);
+            }
+
+            /* Button animation */
+            .login-card .btn {
+                transition: all 0.3s ease;
+            }
+
+                .login-card .btn:hover {
+                    transform: translateY(-2px) scale(1.03);
+                    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+                }
+
+        /* end here*/
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="@Url.Action("Index","Home")">Tour With Joy</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Home")">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Tour")">Tours</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","About")">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Contact")">Contact</a></li>
+                    <li class="nav-item">
+                        @if (Session["UserId"] == null)
+                        {
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-primary text-blue ms-2"
+                               href="@Url.Action("Index", "Account")">
+                                Login
+                            </a>
+                        </li>
+                    }
+                    else
+
+                                if (Session["UserId"] != null)
+                    {
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               id="userDropdown"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
+                                @Session["UserName"]
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+
+                                @* ADMIN MENU *@
+                                @if (Session["UserRole"] != null && Session["UserRole"].ToString() == "Admin")
+                                {
+                                    <li>
+                                        <a class="dropdown-item" href="/Admin/Dashboard">
+                                            <i class="fa fa-gauge"></i> Admin Dashboard
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item" href="/AdminTours">
+                                            <i class="fa fa-map"></i> Manage Tours
+                                        </a>
+                                    </li>
+
+                                    <li><hr class="dropdown-divider" /></li>
+                                }
+
+                                @* USER MENU *@
+                                <li>
+                                    <a class="dropdown-item" href="/Booking/MyBookings">
+                                        <i class="fa fa-ticket"></i> My Bookings
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item text-danger" href="/Account/Logout">
+                                        <i class="fa fa-sign-out-alt"></i> Logout
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Account/Index">Login</a>
+                        </li>
+
+                    }
+
+
+
+
+
+
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        @*<div class="container mt-4"> reason to comment this line because it only contain some of the space from left and write both side *@
+        <div class=".container-fluid">
+            @RenderBody()
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><b>© 2025 Tour With Joy | Explore Happiness</b></p>
+        </footer>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const slides = document.querySelectorAll(".hero-slider img");
+                let current = 0;
+
+                setInterval(() => {
+                    slides[current].classList.remove("active");
+                    slides[current].classList.add("prev");
+
+                    current = (current + 1) % slides.length;
+
+                    slides[current].classList.add("active");
+
+                    setTimeout(() => {
+                        slides.forEach(s => s.classList.remove("prev"));
+                    }, 1000);
+
+                }, 4000); // 4 seconds
+            });
+        </script>
+
+
+    </body>
+</html>

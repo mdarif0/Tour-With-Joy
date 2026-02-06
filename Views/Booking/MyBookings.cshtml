@@ -1,0 +1,70 @@
+﻿@model IEnumerable<TourWithJoy.Models.ViewModels.BookingViewModel>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<h2 class="text-center mb-4">My Bookings</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>Tour Name</th>
+            <th>Duration</th>
+            <th>Price</th>
+            <th>Booking Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TourName</td>
+                <td>@item.DurationDays days</td>
+                <td>@item.Price</td>
+                <td>@item.BookingDate.ToShortDateString()</td>
+                <td>
+                    @if (item.Status == "Confirmed")
+                    {
+                        <span class="badge badge-success text-success">Confirmed</span>
+
+                    }
+                    else if (item.Status == "Cancelled")
+                    {
+                        <span class="badge badge-danger text-danger">Cancelled</span>
+
+                    }
+                    else
+                    {
+                        <span class="badge badge-warning text-dark">Pending</span>
+                    }
+                    @* this line for cancel the booking by the user*@
+
+                    @if (item.Status == "Pending")
+                    {
+                        <a href="@Url.Action("Cancel", "Booking", new { id = item.BookingId })"
+                           class="btn btn-danger btn-sm" >
+                           Cancel
+                        </a>
+                    }
+
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

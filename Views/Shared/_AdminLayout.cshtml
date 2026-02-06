@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - Tour With Joy</title>
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-wrapper {
+            display: flex;
+            height: 100vh;
+        }
+
+        .admin-sidebar {
+            width: 240px;
+            background-color: #2f343a;
+            color: white;
+            padding-top: 20px;
+            flex-shrink: 0;
+        }
+
+            .admin-sidebar h4 {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+            .admin-sidebar a {
+                display: block;
+                padding: 12px 20px;
+                color: #cfd8dc;
+                text-decoration: none;
+            }
+
+                .admin-sidebar a:hover {
+                    background-color: #424952;
+                    color: white;
+                }
+
+        .admin-content {
+            flex-grow: 1;
+            background-color: #f4f6f9;
+            padding: 25px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-wrapper">
+
+        <!-- SIDEBAR -->
+        <div class="admin-sidebar">
+            <h4><i class="fa fa-user-shield"></i> Admin</h4>
+
+            <a href="/Admin/Dashboard">
+                <i class="fa fa-chart-line"></i> Dashboard
+            </a>
+
+            <a href="/AdminTours">
+                <i class="fa fa-map"></i> Manage Tours
+            </a>
+
+            <a href="/AdminBookings">
+                <i class="fa fa-book"></i> Manage Bookings
+            </a>
+
+            <a href="/Account/Logout">
+                <i class="fa fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="admin-content">
+            @RenderBody()
+        </div>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
