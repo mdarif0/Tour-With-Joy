@@ -21,10 +21,10 @@ jobs:
         uses: NuGet/setup-nuget@v2
 
       - name: Restore NuGet packages
-        run: nuget restore "Tour With Joy.slnx"
+        run: nuget restore "Tour With Joy.sln"
 
       - name: Build solution
-        run: msbuild "Tour With Joy.slnx" /p:Configuration=Debug
+        run: msbuild "Tour With Joy.sln" /p:Configuration=Debug
 
       - name: Run tests
         run: |
