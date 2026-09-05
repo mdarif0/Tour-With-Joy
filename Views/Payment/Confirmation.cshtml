@@ -1,0 +1,25 @@
+﻿@model TourWithJoy.Models.Booking
+
+@{
+    ViewBag.Title = "Booking Confirmed";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="container py-5 text-center">
+    <div class="card shadow-sm p-5 mx-auto" style="max-width:500px;">
+        <h2 class="text-success mb-3">✅ Booking Confirmed!</h2>
+        <p>Thank you, @Model.ContactName. Your booking is confirmed.</p>
+
+        <hr />
+
+        <p><strong>Booking ID:</strong> @Model.BookingId</p>
+        <p><strong>Travel Date:</strong> @Model.TravelDate.ToString("dd MMM yyyy")</p>
+        <p><strong>Travellers:</strong> @Model.NumberOfPeople</p>
+        <p><strong>Amount Paid:</strong> ₹@Model.TotalAmount</p>
+        <p><strong>Payment ID:</strong> @Model.RazorpayPaymentId</p>
+
+        <a href="@Url.Action("MyBookings", "Booking")" class="btn btn-success mt-3">
+            View My Bookings
+        </a>
+    </div>
+</section>

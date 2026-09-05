@@ -1,0 +1,83 @@
+﻿@model TourWithJoy.Models.ViewModels.BookingCreateViewModel
+
+@{
+    ViewBag.Title = "Book Tour";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm mb-4">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                        <img src="@Url.Content(string.IsNullOrEmpty(Model.ImagePath) ? "~/Content/images/default-tour.jpg" : "~/" + Model.ImagePath)"
+                             class="img-fluid rounded-start h-100"
+                             style="object-fit:cover;" />
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h4 class="fw-bold">@Model.TourName</h4>
+                            <p class="text-muted mb-1">⏱ @Model.DurationDays Days</p>
+                            <p class="fw-bold text-success fs-5">₹ @Model.PricePerPerson per person</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="mb-4">Traveller Details</h5>
+
+                    @using (Html.BeginForm("Create", "Booking", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.TourId)
+                        @Html.HiddenFor(m => m.TourName)
+                        @Html.HiddenFor(m => m.ImagePath)
+                        @Html.HiddenFor(m => m.PricePerPerson)
+                        @Html.HiddenFor(m => m.DurationDays)
+
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.ContactName, "Full Name")
+                            @Html.TextBoxFor(m => m.ContactName, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.ContactName, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.ContactPhone, "Phone Number")
+                            @Html.TextBoxFor(m => m.ContactPhone, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.ContactPhone, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.ContactEmail, "Email")
+                            @Html.TextBoxFor(m => m.ContactEmail, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.ContactEmail, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.TravelDate, "Travel Date")
+                            @Html.TextBoxFor(m => m.TravelDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                            @Html.ValidationMessageFor(m => m.TravelDate, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.NumberOfPeople, "Number of People")
+                            @Html.TextBoxFor(m => m.NumberOfPeople, new { @class = "form-control", type = "number", min = "1" })
+                            @Html.ValidationMessageFor(m => m.NumberOfPeople, "", new { @class = "text-danger" })
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 mt-3">
+                            Continue to Payment
+                        </button>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

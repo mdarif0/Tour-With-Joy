@@ -1,0 +1,31 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore "Tour With Joy.slnx"
+
+      - name: Build solution
+        run: msbuild "Tour With Joy.slnx" /p:Configuration=Debug
+
+      - name: Run tests
+        run: |
+          vstest.console.exe "TestProject1mstest\bin\Debug\TestProject1mstest.dll"

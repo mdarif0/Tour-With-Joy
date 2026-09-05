@@ -20,5 +20,9 @@ namespace TourWithJoy.Models
         public string Password { get; set; }
 
         public string Role { get; set; } // "Admin" or "User"
+
+        // NEW — for Forgot Password
+        public string ResetToken { get; set; }
+        public DateTime? ResetTokenExpiry { get; set; }
     }
 }

@@ -14,46 +14,90 @@ namespace TourWithJoy.Controllers
 
         // GET: Booking/Create
         // GET: Booking/Create
+        // GET: Booking/Create
         public ActionResult Create(int tourId)
         {
-            // 🔴 CHANGE 1: Check login
             if (Session["UserId"] == null)
             {
-                return RedirectToAction("Login", "Account");
+                return RedirectToAction("Index", "Account"); // FIXED: was "Login"
             }
 
-            // Step 1: Get logged-in user
-            int userId = (int)Session["UserId"];
+            var tour = db.Tours.FirstOrDefault(t => t.TourId == tourId && t.IsActive);
 
-            // Step 2: Check if booking already exists (not cancelled)
-            // 🔴 CHANGE 2: Block ONLY if status is Pending
-            bool alreadyBooked = db.Bookings.Any(b =>
-                b.TourId == tourId &&
-                b.UserId == userId &&
-                b.Status == "Pending"
-            
-            );
-
-            if (alreadyBooked )
-            {  
-                TempData["Error"] = "You have already booked this tour.";
+            if (tour == null)
+            {
+                TempData["Error"] = "Tour not found.";
                 return RedirectToAction("Index", "Tour");
             }
 
-            // Step 3: Create booking
+            var model = new BookingCreateViewModel
+            {
+                TourId = tour.TourId,
+                TourName = tour.TourName,
+                ImagePath = tour.ImagePath,
+                PricePerPerson = tour.Price,
+                DurationDays = tour.DurationDays,
+                NumberOfPeople = 1,
+                TravelDate = DateTime.Now.AddDays(7)
+            };
+
+            return View(model);
+        }
+
+        // POST: Booking/Create
+        [HttpPost]
+        public ActionResult Create(BookingCreateViewModel model)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("Index", "Account");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            int userId = (int)Session["UserId"];
+
+            bool alreadyBooked = db.Bookings.Any(b =>
+                b.TourId == model.TourId &&
+                b.UserId == userId &&
+                b.Status == "Pending"
+            );
+
+            if (alreadyBooked)
+            {
+                TempData["Error"] = "You already have a pending booking for this tour.";
+                return RedirectToAction("Index", "Tour");
+            }
+
+            var tour = db.Tours.FirstOrDefault(t => t.TourId == model.TourId);
+            if (tour == null)
+            {
+                TempData["Error"] = "Tour not found.";
+                return RedirectToAction("Index", "Tour");
+            }
+
             var booking = new Booking
             {
-                TourId = tourId,
+                TourId = model.TourId,
                 UserId = userId,
                 BookingDate = DateTime.Now,
+                TravelDate = model.TravelDate,
+                NumberOfPeople = model.NumberOfPeople,
+                ContactName = model.ContactName,
+                ContactPhone = model.ContactPhone,
+                ContactEmail = model.ContactEmail,
+                TotalAmount = tour.Price * model.NumberOfPeople,
                 Status = "Pending"
             };
 
             db.Bookings.Add(booking);
             db.SaveChanges();
 
-            TempData["Success"] = "Tour booked successfully!";
-            return RedirectToAction("Index", "Tour");
+            // TEMPORARY: next step we'll change this to redirect to Payment/Checkout
+            return RedirectToAction("Checkout", "Payment", new { id = booking.BookingId });
         }
 
         // mybooking section

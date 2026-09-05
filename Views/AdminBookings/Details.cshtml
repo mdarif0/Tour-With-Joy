@@ -1,0 +1,82 @@
+﻿@model TourWithJoy.Models.Booking
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Booking Details";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="mb-4">
+        <h3 class="fw-bold">
+            <i class="fa fa-info-circle"></i> Booking Details
+        </h3>
+        <p class="text-muted">Full information for Booking #@Model.BookingId</p>
+    </div>
+
+    <div class="row">
+
+        <!-- TOUR & TRAVEL INFO -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-dark text-white">
+                    <i class="fa fa-map-marker-alt"></i> Tour Information
+                </div>
+                <div class="card-body">
+                    <p><strong>Tour Name:</strong> @Model.Tour.TourName</p>
+                    <p><strong>Duration:</strong> @Model.Tour.DurationDays Days</p>
+                    <p><strong>Price per Person:</strong> ₹@Model.Tour.Price</p>
+                    <hr />
+                    <p><strong>Travel Date:</strong> @Model.TravelDate.ToString("dd MMM yyyy")</p>
+                    <p><strong>Number of Travellers:</strong> @Model.NumberOfPeople</p>
+                    <p><strong>Total Amount:</strong> ₹@Model.TotalAmount</p>
+                    <p><strong>Booking Date:</strong> @Model.BookingDate.ToString("dd MMM yyyy, hh:mm tt")</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT & PAYMENT INFO -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-dark text-white">
+                    <i class="fa fa-user"></i> Traveller & Payment Info
+                </div>
+                <div class="card-body">
+                    <p><strong>Account Holder:</strong> @Model.User.FullName</p>
+                    <p><strong>Account Email:</strong> @Model.User.Email</p>
+                    <hr />
+                    <p><strong>Contact Name:</strong> @Model.ContactName</p>
+                    <p><strong>Contact Phone:</strong> @Model.ContactPhone</p>
+                    <p><strong>Contact Email:</strong> @Model.ContactEmail</p>
+                    <hr />
+                    <p><strong>Payment ID:</strong> @(string.IsNullOrEmpty(Model.RazorpayPaymentId) ? "—" : Model.RazorpayPaymentId)</p>
+                    <p><strong>Order ID:</strong> @(string.IsNullOrEmpty(Model.RazorpayOrderId) ? "—" : Model.RazorpayOrderId)</p>
+                    <p>
+                        <strong>Status:</strong>
+                        @if (Model.Status == "Confirmed")
+                        {
+                            <span class="badge bg-success px-3 py-2">Confirmed</span>
+                        }
+                        else if (Model.Status == "Cancelled")
+                        {
+                            <span class="badge bg-danger px-3 py-2">Cancelled</span>
+                        }
+                        else if (Model.Status == "Failed")
+                        {
+                            <span class="badge bg-secondary px-3 py-2">Failed</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+                        }
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="/AdminBookings/Index" class="btn btn-secondary">
+        <i class="fa fa-arrow-left"></i> Back to All Bookings
+    </a>
+
+</div>

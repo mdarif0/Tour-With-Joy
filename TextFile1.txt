@@ -78,3 +78,62 @@ and rest of the things from the copy
 
 
 
+  today date is 17/05/26 and i have inserted this projecct into mmy new laptop and then i have run and checked it 
+  and what i have found is that there are some error in the code and then i have to solve it and then after solving 
+  it i got some error related database and then login issue for admin so i all solved the problem 
+  and right now every things is done so now the main task is that try to do some changes in this project just like to relate with the 
+  real world problems and then we will defenetaly host it and then we will work on the payment gateway and then we will work on the booking system and then we will work 
+  hosting this projecct just enought 
+
+
+  checck all the updated that arre going to be added in this file 
+  sat and sun some works should be done over here 
+  luch this project any how and download swl server and add that for ur data base or u can go through this and while hosting we have to use the cloud data base so check proper 
+  and complete tthis project 
+
+
+  today is date 7-06-26 nd  today i learned about mstest that why shuld it done and this how i can learn and grow 
+  today i learned  this test  and also done 
+
+  ADD A payment gateway try to add this and also understand what is this ci cd pipeline if there is time then 
+
+
+
+  all going good
+  payment gateway 
+  then test 
+  ci cd pipeline 
+  then host 
+  add in admin panel that admin ka see the detail fo user for no of booking person 
+  and also 
+
+  pjeq bkwi dfwg fxdm(gmail 16 digit code )
+
+
+  payment testing 
+
+  Card number: 5104 0155 5555 5558
+   Expiry: 12/28 (or any future date)
+   CVV: 123 (any 3 digits)
+   Name on card: any name
+
+   Card number : 5267 3181 8797 5449(currently working )
+   Expiry: 12/28 (or any future date)
+   CVV: 123 (any 3 digits)
+   Name on card: any name
+
+   also now i have to write a readme.md file 
+   cuurently going to luch it on caloudflare and then see the testing 
+
+
+   also checked the cloud flared tunnel and working properly for sending temp link to access the website from any where 
+
+
+   test 
+   ci cd pipeline 
+   host 
+   template for these kind of project 
+   asp.net core mvc learn and projjec 
+   how can i handle this if there is 10k user login at the same time 
+   go for this solutioin and get this 
+

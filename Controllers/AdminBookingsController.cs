@@ -34,4 +34,21 @@ public class AdminBookingsController : AdminBaseController
         db.SaveChanges();
         return RedirectToAction("Index");
     }
+
+    //this code is added basically for details of booking in admin panel
+
+    public ActionResult Details(int id)
+    {
+        var booking = db.Bookings
+                         .Include("User")
+                         .Include("Tour")
+                         .FirstOrDefault(b => b.BookingId == id);
+
+        if (booking == null)
+        {
+            return HttpNotFound();
+        }
+
+        return View(booking);
+    }
 }

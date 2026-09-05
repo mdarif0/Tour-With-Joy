@@ -1,0 +1,52 @@
+﻿@{
+    ViewBag.Title = "Payment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="container py-5 text-center">
+    <h3>Redirecting to secure payment...</h3>
+    <p class="text-muted">Please do not close this window.</p>
+</section>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    var options = {
+        "key": "@ViewBag.RazorpayKeyId",
+        "amount": "@ViewBag.AmountInPaise",
+        "currency": "INR",
+        "name": "Tour With Joy",
+        "description": "Booking Payment",
+        "order_id": "@ViewBag.OrderId",
+        "handler": function (response) {
+            var form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '@Url.Action("Verify", "Payment")';
+
+            function addField(name, value) {
+                var input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = name;
+                input.value = value;
+                form.appendChild(input);
+            }
+
+            addField('razorpay_payment_id', response.razorpay_payment_id);
+            addField('razorpay_order_id', response.razorpay_order_id);
+            addField('razorpay_signature', response.razorpay_signature);
+
+            document.body.appendChild(form);
+            form.submit();
+        },
+        "prefill": {
+            "name": "@ViewBag.ContactName",
+            "email": "@ViewBag.ContactEmail",
+            "contact": "@ViewBag.ContactPhone"
+        },
+        "theme": {
+            "color": "#198754"
+        }
+    };
+
+    var rzp = new Razorpay(options);
+    rzp.open();
+</script>
