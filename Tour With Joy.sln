@@ -5,7 +5,7 @@ VisualStudioVersion = 18.6.11806.211 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tour With Joy", "Tour With Joy.csproj", "{1F06F746-3F52-4284-AB27-50AA97CC5C9D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestProject1mstest", "..\TestProject1mstest\TestProject1mstest.csproj", "{6C5538FF-43CF-4C8C-8EB6-6C0FA3A299F3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestProject1mstest", "TestProject1mstest\TestProject1mstest.csproj", "{6C5538FF-43CF-4C8C-8EB6-6C0FA3A299F3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
