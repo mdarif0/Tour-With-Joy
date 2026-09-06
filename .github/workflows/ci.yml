@@ -30,4 +30,4 @@ jobs:
         run: msbuild "Tour With Joy.sln" /p:Configuration=Debug
 
       - name: Run tests
-           run: vstest.console.exe "TestProject1mstest\bin\Debug\net48\TestProject1mstest.dll"
+        run: vstest.console.exe "TestProject1mstest\bin\Debug\net48\TestProject1mstest.dll"
